@@ -11,6 +11,8 @@ export function Button(
         borderRadius: '6px',
         border: 'none',
         cursor: 'pointer',
+        background: 'var(--color-primary)',
+        color: 'var(--color-background)',
         ...props.style,
       }}
     />

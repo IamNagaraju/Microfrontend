@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './auth/AuthContext'
+import { useTheme } from './theme/ThemeProvider'
 
 async function getCartCount() {
     const response = await fetch(
@@ -25,6 +26,7 @@ function Header() {
         loading,
         logout,
     } = useAuth()
+    const { theme, toggleTheme } = useTheme()
     const [cartCount, setCartCount] = useState(0)
 
     useEffect(() => {
@@ -81,6 +83,11 @@ function Header() {
             <span>
                 🛒 Cart ({cartCount})
             </span>
+            <button onClick={toggleTheme}>
+                {theme === 'light'
+                    ? '🌙 Dark'
+                    : '☀️ Light'}
+            </button>
         </header>
     )
 }
