@@ -4,7 +4,9 @@ import {
     Link,
     useParams,
 } from 'react-router-dom'
-
+import {
+    Button,
+} from '@company/ui'
 import {
     QueryClient,
     QueryClientProvider,
@@ -95,14 +97,14 @@ function ProductDetails() {
                 Category: {product.category}
             </p>
 
-            <button
+            <Button
                 onClick={() => addToCartMutation.mutate()}
                 disabled={addToCartMutation.isPending}
             >
                 {addToCartMutation.isPending
                     ? 'Adding...'
                     : 'Add to Cart'}
-            </button>
+            </Button>
         </div>
     )
 }

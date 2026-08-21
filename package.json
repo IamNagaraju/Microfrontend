@@ -1,0 +1,11 @@
+{
+  "name": "microfrontend-demo",
+  "private": true,
+  "workspaces": [
+    "host-app",
+    "product-mfe",
+    "cart-mfe",
+    "backend",
+    "packages/*"
+  ]
+}
