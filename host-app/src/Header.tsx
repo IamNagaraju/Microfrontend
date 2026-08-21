@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react'
+
+async function getCartCount() {
+  const response = await fetch(
+    'http://localhost:4000/api/cart'
+  )
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch cart')
+  }
+
+  const cart = await response.json()
+
+  return cart.items.reduce(
+    (total: number, item: { quantity: number }) =>
+      total + item.quantity,
+    0
+  )
+}
+
+function Header() {
+  const [cartCount, setCartCount] = useState(0)
+
+  useEffect(() => {
+    const loadCartCount = async () => {
+      try {
+        const count = await getCartCount()
+        setCartCount(count)
+      } catch {
+        setCartCount(0)
+      }
+    }
+
+    loadCartCount()
+
+    const handleCartUpdated = () => {
+      loadCartCount()
+    }
+
+    window.addEventListener(
+      'cartUpdated',
+      handleCartUpdated
+    )
+
+    return () => {
+      window.removeEventListener(
+        'cartUpdated',
+        handleCartUpdated
+      )
+    }
+  }, [])
+
+  return (
+    <header>
+      <h2>My Store</h2>
+
+      <span>
+        🛒 Cart ({cartCount})
+      </span>
+    </header>
+  )
+}
+
+export default Header

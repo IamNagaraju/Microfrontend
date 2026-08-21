@@ -17,6 +17,14 @@ export default defineConfig({
           entryGlobalName: 'productApp',
           shareScope: 'default',
         },
+
+        cartApp: {
+          type: 'module',
+          name: 'cartApp',
+          entry: 'http://localhost:5175/remoteEntry.js',
+          entryGlobalName: 'cartApp',
+          shareScope: 'default',
+        },
       },
 
       shared: ['react', 'react-dom', 'react-router-dom'],

@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Product from 'productApp/Product'
+import Cart from 'cartApp/Cart'
+import Header from './Header'
 
 function Home() {
   return (
@@ -13,6 +15,7 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
+      <Header />
       <nav>
         <Link to="/">Home</Link>
         {' | '}
@@ -27,6 +30,10 @@ function App() {
         <Route
           path="/products/*"
           element={<Product />}
+        />
+        <Route
+          path="/cart/*"
+          element={<Cart />}
         />
       </Routes>
     </BrowserRouter>
