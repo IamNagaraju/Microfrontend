@@ -13,6 +13,8 @@ import {
     useQuery,
 } from '@tanstack/react-query'
 import { useMutation } from '@tanstack/react-query'
+import styles from './Product.module.css'
+
 
 import { addToCart } from './api/cart'
 
@@ -22,25 +24,43 @@ const queryClient = new QueryClient()
 
 function ProductList() {
     return (
-        <div>
+        <div className={styles.container}>
             <h2>Product List</h2>
 
-            <div>
-                <h3>iPhone 17</h3>
-                <p>₹70,000</p>
+            <div className={styles.list}>
+                <div className={styles.card}>
+                    <h3 className={styles.title}>
+                        iPhone 17
+                    </h3>
 
-                <Link to="/products/101">
-                    View Product
-                </Link>
-            </div>
+                    <p className={styles.price}>
+                        ₹70,000
+                    </p>
 
-            <div>
-                <h3>MacBook</h3>
-                <p>₹1,20,000</p>
+                    <Link
+                        className={styles.link}
+                        to="/products/101"
+                    >
+                        View Product
+                    </Link>
+                </div>
 
-                <Link to="/products/102">
-                    View Product
-                </Link>
+                <div className={styles.card}>
+                    <h3 className={styles.title}>
+                        MacBook
+                    </h3>
+
+                    <p className={styles.price}>
+                        ₹1,20,000
+                    </p>
+
+                    <Link
+                        className={styles.link}
+                        to="/products/102"
+                    >
+                        View Product
+                    </Link>
+                </div>
             </div>
         </div>
     )
@@ -86,25 +106,37 @@ function ProductDetails() {
     }
 
     return (
-        <div>
-            <h2>{product.name}</h2>
+        <div className={styles.container}>
+            <div className={styles.details}>
+                <h2 className={styles.title}>
+                    {product.name}
+                </h2>
 
-            <p>₹{product.price}</p>
+                <p className={styles.price}>
+                    ₹{product.price}
+                </p>
 
-            <p>{product.description}</p>
+                <p>
+                    {product.description}
+                </p>
 
-            <p>
-                Category: {product.category}
-            </p>
+                <p>
+                    Category: {product.category}
+                </p>
 
-            <Button
-                onClick={() => addToCartMutation.mutate()}
-                disabled={addToCartMutation.isPending}
-            >
-                {addToCartMutation.isPending
-                    ? 'Adding...'
-                    : 'Add to Cart'}
-            </Button>
+                <Button
+                    onClick={() =>
+                        addToCartMutation.mutate()
+                    }
+                    disabled={
+                        addToCartMutation.isPending
+                    }
+                >
+                    {addToCartMutation.isPending
+                        ? 'Adding...'
+                        : 'Add to Cart'}
+                </Button>
+            </div>
         </div>
     )
 }
